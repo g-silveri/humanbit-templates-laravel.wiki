@@ -61,7 +61,7 @@ Finally, to concretely initialize the database using migrations, and if defined,
 ### View
 When we talk about View, the directories and files that main we will be dealing with are:
 * `resources/views` -> here you can create and organize all Views. The convention for view names is as follows: `viewname.blade.php`, and it is also possible to further subdivide this directory, through the creation of components and partials.
-    * `reources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. To use a component, the syntax is as follows:
+    * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. To use a component, the syntax is as follows:
 
             <x-componentName />
             <x-directory.componentName />
@@ -69,7 +69,7 @@ When we talk about View, the directories and files that main we will be dealing 
        in case we had passed one or more variables to the component, it will be possible to use them within the component by declaring them at the beginning of the file:
 
             @props(["data1", "data2"])
-     * `reources/partials` -> partials are useful for defining sections that need to be used often within different views, such as the navbar, the hero or the footer, for example. To use a partial, the syntax is as follows:
+     * `resources/partials` -> partials are useful for defining sections that need to be used often within different views, such as the navbar, the hero or the footer, for example. To use a partial, the syntax is as follows:
 
              @include("partials.partialName")
              @include("partials.directory.partialName")
