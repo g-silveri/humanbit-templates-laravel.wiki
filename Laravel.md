@@ -28,4 +28,23 @@ you can also specify the host and port directly, like this:
 
 
 ## Structure
-Write here.
+The first thing that jumps out at you when you start working with Laravel is the directory structure of your project, which can be quite overwhelming.
+
+To begin with, it can be useful to break down these directories following the MVC (Model, View and Control) pattern.
+
+### Model
+When we talk about Model, the directories that main we will be dealing with are:
+* `app/Models` -> where the data models we will have to work with are defined
+* `database/migrations` -> where the migrations are created, which are the files that contain the sets of operations to define the structure of the tables in the database. A kind of query chain to start organizing the database
+* `database/factories` -> here you can configure prototypes of our models, for example specifying random or fake values to start populating the database with dummy data
+* `database/seeders` -> to perform the operation described above, laravel relies on seeders, so we can decide which factories to use and how much dummy data to include in the database
+* `.env` -> in order to make the connection to the database, whatever it is, you need to edit this file with the correct information:
+
+        DB_CONNECTION={mysql,sqlite,pgsql,sqlsrv}
+        DB_HOST={db_host}
+        DB_PORT={db_port}
+        DB_DATABASE={db_name}
+        DB_USERNAME={db_user}
+        DB_PASSWORD={db_user_password}
+
+
