@@ -34,10 +34,6 @@ To begin with, it can be useful to break down these directories following the MV
 
 ### Model
 When we talk about Model, the directories that main we will be dealing with are:
-* `app/Models` -> where the data models we will have to work with are defined
-* `database/migrations` -> where the migrations are created, which are the files that contain the sets of operations to define the structure of the tables in the database. A kind of query chain to start organizing the database
-* `database/factories` -> here you can configure prototypes of our models, for example specifying random or fake values to start populating the database with dummy data
-* `database/seeders` -> to perform the operation described above, laravel relies on seeders, so we can decide which factories to use and how much dummy data to include in the database
 * `.env` -> in order to make the connection to the database, whatever it is, you need to edit this file with the correct information:
 
         DB_CONNECTION={mysql,sqlite,pgsql,sqlsrv}
@@ -46,3 +42,20 @@ When we talk about Model, the directories that main we will be dealing with are:
         DB_DATABASE={db_name}
         DB_USERNAME={db_user}
         DB_PASSWORD={db_user_password}
+* `app/Models` -> where the data models we will have to work with are defined. To create a new model, the command is as follows:
+
+        php artisan make:model ModelName
+* `database/migrations` -> where the migrations are created, which are the files that contain the sets of operations to define the structure of the tables in the database. A kind of query chain to start organizing the database. A good practice for migration naming is as follows: `operation_model_table`. To create a new migration, the command is as follows:
+
+        php artisan make:migration operation_model_table
+
+* `database/factories` -> here you can configure prototypes of our models, for example specifying random or fake values to start populating the database with dummy data. To create a new factory, the command is as follows:
+
+        php artisan make:factory FactoryName
+* `database/seeders` -> to perform the operation described above, laravel relies on seeders, so we can decide which factories to use and how much dummy data to include in the database. To create a new seeder, the command is as follows:
+
+        php artisan make:seeder SeederName
+Finally, to concretely initialize the database using migrations, and if defined, factories and seeders, the following command is used:
+
+    php artisan migrate --seed
+
