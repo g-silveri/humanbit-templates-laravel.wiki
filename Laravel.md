@@ -49,7 +49,7 @@ When we talk about Model, the directories that main we will be dealing with are:
 
         php artisan make:migration operation_model_table
 
-* `database/factories` -> here you can configure prototypes of our models, for example specifying random or fake values to start populating the database with dummy data. To create a new factory, the command is as follows:
+* `database/factories` -> here you can configure prototypes of your models, for example specifying random or fake values to start populating the database with dummy data. To create a new factory, the command is as follows:
 
         php artisan make:factory FactoryName
 * `database/seeders` -> to perform the operation described above, laravel relies on seeders, so we can decide which factories to use and how much dummy data to include in the database. To create a new seeder, the command is as follows:
