@@ -46,5 +46,3 @@ When we talk about Model, the directories that main we will be dealing with are:
         DB_DATABASE={db_name}
         DB_USERNAME={db_user}
         DB_PASSWORD={db_user_password}
-
-
