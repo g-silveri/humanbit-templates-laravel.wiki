@@ -61,7 +61,12 @@ Finally, to concretely initialize the database using migrations, and if defined,
 ### View
 When we talk about View, the directories and files that main we will be dealing with are:
 * `resources/views` -> here you can create and organize all Views. The convention for view names is as follows: `viewname.blade.php`, and it is also possible to further subdivide this directory, through the creation of components and partials.
-    * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. To use a component, the syntax is as follows:
+    * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. Components can be created directly in the directory, or through the following command, which in addition will also create a file linked to the component inside app/View:
+
+            php artisan make:component ComponentName
+            php artisan make:component Directory/ComponentName
+
+       To use a component, the syntax is as follows:
 
             <x-componentName />
             <x-directory.componentName />
