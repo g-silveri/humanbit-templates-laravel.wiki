@@ -412,12 +412,7 @@ Here is a list of instructions available with blades:
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
 
 ### Component Layouts
-
-Before discussing Component Layouts in detail, it is good to spend a few minutes on the `slot` directive.
-
-
-
-Now that we've talked about the slots, let's look in detail at Component Layouts. It's convenient to define a layout as a single Blade component and then use it throughout our application. 
+It's convenient to define a layout as a single Blade component and then use it throughout our application. 
 
     <!-- resources/views/components/layout.blade.php -->
  
