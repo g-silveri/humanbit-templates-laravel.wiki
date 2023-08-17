@@ -227,4 +227,16 @@ When we talk about View, the directories and files that main we will be dealing 
           // Matches the "/admin/users" URL
         });
       });
+    Laravel automatically resolves Eloquent models defined in routes or controller actions whose type-hinted variable names match a route segment name:
+      
+      use App\Models\User;
+ 
+      Route::get('/users/{user}', function (User $user) {
+        return $user->email;
+      });
+    It is also possible to define a fallback route, in case no previous route matches the incoming requests:
+
+      Route::fallback(function () {
+        // ...
+      });
     
