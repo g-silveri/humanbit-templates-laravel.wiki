@@ -26,63 +26,6 @@ you can also specify the host and port directly, like this:
 
     php artisan serve --host={host} --port={port}
 
-## Blade template
-
-Laravel uses **Blade**, a templating engine that is based on PHP.
-To use Blade simply name the file `name.blade.php`.
-
-Here is a list of instructions available with blades:
-* Displaying data -> you may display data that is passed to your Blade views by wrapping the variable in `{{ }}`. **Blade's `{{ }}` echo statements are automatically sent through PHP's htmlspecialchars function to prevent XSS attacks**:
-
-      Hello, {{ $name }}  //with variable, escaped
-      Hello, {!! $name !!}  // without variable, unescaped
-      The current UNIX timestamp is {{ time() }}  //with PHP function
-      Hello, @{{ name }} //inform the Blade that the expression should remain untouched (since many JavaScript frameworks also use {{ }})
-* Rendering JSON -> sometimes you may pass an array to your view with the intention of rendering it as JSON in order to initialize a JavaScript variable. For example:
-      
-      <script>
-        var app = <?php echo json_encode($array); ?>;  //without Illuminate\Support\Js::from method directive
-      </script>
-
-      <script>
-        var app = {{ Illuminate\Support\Js::from($array) }};  //with Illuminate\Support\Js::from method directive. Tt will ensure that the resulting JSON is properly escaped
-      </script>
-
-      <script>
-        var app = {{ Js::from($array) }};  //with Js::from method directive. Latest version istruction.
-      </script>
-* Verbatim directive -> if you are displaying JavaScript variables in a large portion of your template, you may wrap the HTML in the `@verbatim` directive so that you do not have to prefix each Blade echo statement with an `@` symbol:
-
-      @verbatim
-        <div class="container">
-          Hello, {{ name }}.
-        </div>
-      @endverbatim
-* IF statement -> you may construct if statements using the `@if`, `@elseif`, `@else`, and `@endif` directives. These directives function identically to their PHP counterparts:
-
-      @if (count($records) === 1)
-        I have one record!
-      @elseif (count($records) > 1)
-        I have multiple records!
-      @else
-        I don't have any records!
-      @endif
-* Unless directive -> blade also provides an `@unless` directive:
-      
-      @unless (Auth::check())
-        You are not signed in.
-      @endunless
-* Isset and Empty directives -> the `@isset` and `@empty` directives may be used as convenient shortcuts for their respective PHP functions:
-      
-      @isset($records)
-        // $records is defined and is not null...
-      @endisset
- 
-      @empty($records)
-        // $records is "empty"...
-      @endempty
-
-
 ## Structure
 
 The first thing that jumps out at you when you start working with Laravel is the directory structure of your project, which can be quite overwhelming.
@@ -337,3 +280,114 @@ When we talk about Controllers, the directories and files that main we will be d
       use App\Http\Controllers\PhotoController;
  
       Route::resource('photos', PhotoController::class);
+
+## Blade template
+
+Laravel uses **Blade**, a templating engine that is based on PHP.
+To use Blade simply name the file `name.blade.php`.
+
+Here is a list of instructions available with blades:
+* Displaying data -> you may display data that is passed to your Blade views by wrapping the variable in `{{ }}`. **Blade's `{{ }}` echo statements are automatically sent through PHP's htmlspecialchars function to prevent XSS attacks**:
+
+      Hello, {{ $name }}  //with variable, escaped
+      Hello, {!! $name !!}  // without variable, unescaped
+      The current UNIX timestamp is {{ time() }}  //with PHP function
+      Hello, @{{ name }} //inform the Blade that the expression should remain untouched (since many JavaScript frameworks also use {{ }})
+* Rendering JSON -> sometimes you may pass an array to your view with the intention of rendering it as JSON in order to initialize a JavaScript variable. For example:
+      
+      <script>
+        var app = <?php echo json_encode($array); ?>;  //without Illuminate\Support\Js::from method directive
+      </script>
+
+      <script>
+        var app = {{ Illuminate\Support\Js::from($array) }};  //with Illuminate\Support\Js::from method directive. Tt will ensure that the resulting JSON is properly escaped
+      </script>
+
+      <script>
+        var app = {{ Js::from($array) }};  //with Js::from method directive. Latest version istruction.
+      </script>
+* Verbatim directive -> if you are displaying JavaScript variables in a large portion of your template, you may wrap the HTML in the `@verbatim` directive so that you do not have to prefix each Blade echo statement with an `@` symbol:
+
+      @verbatim
+        <div class="container">
+          Hello, {{ name }}.
+        </div>
+      @endverbatim
+* IF statement -> you may construct if statements using the `@if`, `@elseif`, `@else`, and `@endif` directives. These directives function identically to their PHP counterparts:
+
+      @if (count($records) === 1)
+        I have one record!
+      @elseif (count($records) > 1)
+        I have multiple records!
+      @else
+        I don't have any records!
+      @endif
+* Unless directive -> blade also provides an `@unless` directive:
+      
+      @unless (Auth::check())
+        You are not signed in.
+      @endunless
+* Isset and Empty directives -> the `@isset` and `@empty` directives may be used as convenient shortcuts for their respective PHP functions:
+      
+      @isset($records)
+        // $records is defined and is not null...
+      @endisset
+ 
+      @empty($records)
+        // $records is "empty"...
+      @endempty
+* Authentication directive -> the `@auth` and `@guest` directives may be used to quickly determine if the current user is authenticated or is a guest. If needed, you may specify the authentication guard that should be checked when using the `@auth` and `@guest` directives:
+
+      @auth
+        // The user is authenticated...
+      @endauth
+ 
+      @guest
+        // The user is not authenticated...
+      @endguest
+
+      -----------------------
+
+      @auth('admin')
+        // The user is authenticated...
+      @endauth
+ 
+      @guest('admin')
+        // The user is not authenticated...
+      @endguest
+* Production and Enviroment directive -> You may check if the application is running in the production environment using the `@production` directive, or, you may determine if the application is running in a specific environment using the `@env` directive:
+
+      @env('staging')
+        // The application is running in "staging"...
+      @endenv
+ 
+      @env(['staging', 'production'])
+        // The application is running in "staging" or "production"...
+      @endenv
+
+      @production
+        // Production specific content...
+      @endproduction
+* Slots directive -> you will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable:
+      
+      <!-- /resources/views/components/alert.blade.php -->
+ 
+      <div class="alert alert-danger">
+        {{ $slot }}
+      </div>
+
+   We may pass content to the slot by injecting content into the component:
+
+      <x-alert>
+        <strong>Whoops!</strong> Something went wrong!
+      </x-alert>
+   Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot
+* Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
+
+      @hasSection('navigation')
+        <div class="pull-right">
+          @yield('navigation')
+        </div>
+ 
+        <div class="clearfix"></div>
+      @endif
