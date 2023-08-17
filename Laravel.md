@@ -323,6 +323,12 @@ Here is a list of instructions available with blades:
       Hello, {!! $name !!}  // without variable, unescaped
       The current UNIX timestamp is {{ time() }}  //with PHP function
       Hello, @{{ name }} //inform the Blade that the expression should remain untouched (since many JavaScript frameworks also use {{ }})
+* PHP directive -> you can write PHP code within the `@php` directive, so that you can define variables or functions:
+
+      @php
+        $isActive = false;
+        $hasError = true;
+      @endphp
 * Rendering JSON -> sometimes you may pass an array to your view with the intention of rendering it as JSON in order to initialize a JavaScript variable. For example:
       
       <script>
@@ -491,8 +497,50 @@ Here is a list of instructions available with blades:
          @endforeach
        @endforeach
    The `$loop` variable also contains a variety of other useful properties:
-    * $loop->index = the index of the current loop iteration (starts at 0).
-    * $loop->iteration = the current loop iteration (starts at 1).
+    * `$loop->index` = the index of the current loop iteration (starts at 0).
+    * `$loop->iteration` = the current loop iteration (starts at 1).
+    * `$loop->remaining` = the iterations remaining in the loop.
+    * `$loop->count` = the total number of items in the array being iterated.
+    * `$loop->first` = whether this is the first iteration through the loop.
+    * `$loop->last` = whether this is the last iteration through the loop.
+    * `$loop->even` = whether this is an even iteration through the loop.
+    * `$loop->odd` = whether this is an odd iteration through the loop.
+    * `$loop->depth` = the nesting level of the current loop.
+    * `$loop->parent` = when in a nested loop, the parent's loop variable.
+* Class and Style directives -> the `@class` directive conditionally compiles a CSS class string. The directive accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. Likewise, the `@style` directive may be used to conditionally add inline CSS styles to an HTML element:
+
+      @php
+        $isActive = false;
+        $hasError = true;
+      @endphp
+ 
+      <span @class([
+        'p-4',
+        'font-bold' => $isActive,
+        'text-gray-500' => ! $isActive,
+        'bg-red' => $hasError,
+      ])></span>
+ 
+      <span class="p-4 text-gray-500 bg-red"></span>
+
+      --------------------------
+
+      @php
+        $isActive = true;
+      @endphp
+ 
+      <span @style([
+        'background-color: red',
+        'font-weight: bold' => $isActive,
+      ])></span>
+ 
+      <span style="background-color: red; font-weight: bold;"></span>
+* Additional attributes -> these directives will echo their name if the condition inside them evaluates to true:
+  * `@checked` directive to easily indicate if a given HTML checkbox input is **checked**.
+  * `@selected` directive may be used to indicate if a given select option should be **selected**.
+  * `@disabled` directive may be used to indicate if a given element should be **disabled**.
+  * `@readonly` directive may be used to indicate if a given element should be **readonly**.
+  * `@required` directive may be used to indicate if a given element should be **required**.
 
 ## Blade Layouts
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
