@@ -26,8 +26,8 @@ you can also specify the host and port directly, like this:
 
     php artisan serve --host={host} --port={port}
 
-
 ## Structure
+
 The first thing that jumps out at you when you start working with Laravel is the directory structure of your project, which can be quite overwhelming.
 
 To begin with, it can be useful to break down these directories following the MVC (Model, View and Control) pattern.
