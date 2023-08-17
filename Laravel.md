@@ -70,8 +70,8 @@ When we talk about View, the directories and files that main we will be dealing 
 
             <x-componentName />
             <x-directory.componentName />
-            <x-componentName :data1="$data1" :data2="$data2" />
-            <x-componentName :$data1 :$data2 />
+            <x-componentName :data1="$data1" :data2="$data2" /> or <x-componentName :$data1 :$data2 />
+            <x-componentName type="type" :$data1 :$data2 class="class1 class2"/>
        in case we had passed one or more variables to the component, it will be possible to use them within the component by declaring them at the beginning of the file:
 
             @props(["data1", "data2"])
