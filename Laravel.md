@@ -220,4 +220,11 @@ When we talk about View, the directories and files that main we will be dealing 
           Route::delete('/orders/delete/{id}', "destroy");
         });
       });
+    To handle route prefixes, the following is done:
+
+      Route::prefix('admin')->group(function () {
+        Route::get('/users', function () {
+          // Matches The "/admin/users" URL
+        });
+      });
     
