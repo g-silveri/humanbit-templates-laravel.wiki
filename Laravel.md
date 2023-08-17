@@ -541,6 +541,15 @@ Here is a list of instructions available with blades:
   * `@disabled` directive may be used to indicate if a given element should be **disabled**.
   * `@readonly` directive may be used to indicate if a given element should be **readonly**.
   * `@required` directive may be used to indicate if a given element should be **required**.
+* Once directive -> the @once directive allows you to define a portion of the template that will only be evaluated once per rendering cycle:
+      
+       @once
+         @push('scripts')
+          <script>
+            // Your custom JavaScript...
+          </script>
+         @endpush
+       @endonce
 
 ## Blade Layouts
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
