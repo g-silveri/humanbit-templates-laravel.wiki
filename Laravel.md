@@ -381,7 +381,22 @@ Here is a list of instructions available with blades:
       <x-alert>
         <strong>Whoops!</strong> Something went wrong!
       </x-alert>
-   Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot
+   Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
+
+      <span class="alert-title">{{ $title }}</span>
+ 
+      <div class="alert alert-danger">
+        {{ $slot }}
+      </div>
+    You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
+
+      <x-alert>
+        <x-slot:title>
+          Server Error
+        </x-slot>
+ 
+        <strong>Whoops!</strong> Something went wrong!
+      </x-alert>
 * Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
 
       @hasSection('navigation')
