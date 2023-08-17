@@ -368,36 +368,74 @@ Here is a list of instructions available with blades:
       @production
         // Production specific content...
       @endproduction
-* Slots directive -> you will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable:
-      
-      <!-- /resources/views/components/alert.blade.php -->
+* Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
+
+      @hasSection('navigation')
+        <div class="pull-right">
+          @yield('navigation')
+        </div>
  
-      <div class="alert alert-danger">
+        <div class="clearfix"></div>
+      @endif
+
+### Blade Component Layout
+
+Most web applications maintain the same general layout across various pages. Before discussing layouts in detail, it is good to spend a few minutes on the slot directive.
+
+You will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable:
+
+    <!-- /resources/views/components/alert.blade.php -->
+ 
+    <div class="alert alert-danger">
+      {{ $slot }}
+    </div>
+We may pass content to the slot by injecting content into the component:
+
+    <x-alert>
+      <strong>Whoops!</strong> Something went wrong!
+    </x-alert>
+Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
+
+    <span class="alert-title">{{ $title }}</span>
+ 
+    <div class="alert alert-danger">
+      {{ $slot }}
+    </div>
+You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
+
+    <x-alert>
+      <x-slot:title>
+        Server Error
+      </x-slot>
+ 
+      <strong>Whoops!</strong> Something went wrong!
+    </x-alert>
+
+Now that we've talked about the slots, let's look in detail at the component layouts. It's convenient to define a layout as a single **Blade component** and then use it throughout our application. 
+
+    <!-- resources/views/components/layout.blade.php -->
+ 
+    <html>
+      <head>
+        <title>{{ $title ?? 'Todo Manager' }}</title>
+      </head>
+      <body>
+        <h1>Todos</h1>
+        <hr/>
         {{ $slot }}
-      </div>
+      </body>
+    </html>
+Once the layout component has been defined, we may create a Blade view that utilizes the component:
 
-   We may pass content to the slot by injecting content into the component:
+    <!-- resources/views/tasks.blade.php -->
 
-      <x-alert>
-        <strong>Whoops!</strong> Something went wrong!
-      </x-alert>
-   Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
+    <x-layout>
+      @foreach ($tasks as $task)
+        {{ $task }}
+      @endforeach
+    </x-layout>
 
-      <span class="alert-title">{{ $title }}</span>
- 
-      <div class="alert alert-danger">
-        {{ $slot }}
-      </div>
-    You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
-
-      <x-alert>
-        <x-slot:title>
-          Server Error
-        </x-slot>
- 
-        <strong>Whoops!</strong> Something went wrong!
-      </x-alert>
-* Section and Yield directives -> the `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section:
+* Section, Yield, Extend, Parent and Show directives -> :
    
       <!-- resources/views/layouts/app.blade.php -->
  
@@ -413,14 +451,25 @@ Here is a list of instructions available with blades:
           <div class="container">
             @yield('content')
           </div>
-         </body>
-       </html>
-* Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
+        </body>
+      </html>
+   The `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section. The `@endsection` directive will only define a section while `@show` **will define and immediately yield** the section.
 
-      @hasSection('navigation')
-        <div class="pull-right">
-          @yield('navigation')
-        </div>
+   When defining a child view, use the `@extends` Blade directive to specify which layout the child view should "inherit". Views which extend a Blade layout may inject content into the layout's sections using `@section` directives. Remember, as seen in the example above, the contents of these sections will be displayed in the layout using `@yield`:
+
+      @extends('layouts.app')
  
-        <div class="clearfix"></div>
-      @endif
+      @section('title', 'Page Title')
+ 
+      @section('sidebar')
+        @parent
+ 
+        <p>This is appended to the master sidebar.</p>
+      @endsection
+ 
+      @section('content')
+        <p>This is my body content.</p>
+      @endsection
+   In this example, the sidebar section is utilizing the `@parent` directive to append (rather than overwriting) content to the layout's sidebar. The `@parent` directive will be replaced by the content of the layout when the view is rendered.
+
+### Balde Template Inheritance Layout
