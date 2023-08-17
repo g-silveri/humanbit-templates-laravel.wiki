@@ -397,6 +397,24 @@ Here is a list of instructions available with blades:
  
         <strong>Whoops!</strong> Something went wrong!
       </x-alert>
+* Section and Yield directives -> the `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section:
+   
+      <!-- resources/views/layouts/app.blade.php -->
+ 
+      <html>
+        <head>
+          <title>App Name - @yield('title')</title>
+        </head>
+        <body>
+          @section('sidebar')
+            This is the master sidebar.
+          @show
+ 
+          <div class="container">
+            @yield('content')
+          </div>
+         </body>
+       </html>
 * Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
 
       @hasSection('navigation')
