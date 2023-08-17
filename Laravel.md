@@ -109,3 +109,64 @@ When we talk about View, the directories and files that main we will be dealing 
       Route::get('/users', function (Request $request) {
         // ...
       });
+    If a route simply needs to return a view, without performing operations, or without having to triage the request to a controller, the following can be done:
+
+      Route::view('/welcome', 'welcome'); //without variable
+      Route::view('/welcome', 'welcome', ['name' => 'Taylor']);  //with variable
+
+    You can handle the url parameters in this way (names do not have to coincide, as seen in the second example, since what matters is the order of declaration):
+   
+      Route::get('/user/{id}', function (string $id) {
+        return 'User '.$id;
+      });
+
+      Route::get('/posts/{post}/comments/{comment}', function (string $postId, string $commentId) {
+        // ...
+      });
+
+      Route::get('/user/{name?}', function (string $name = null) {  //optional parameter, default value = null
+        return $name;
+      });
+
+      Route::get('/user/{name?}', function (string $name = 'John') {  //optional parameter, default value = "John"
+        return $name;
+      });
+
+    In addition, patterns can be created to condition the parameters:
+
+     **Without helpers**
+
+      Route::get('/user/{name}', function (string $name) {
+        // ...
+      })->where('name', '[A-Za-z]+');
+ 
+      Route::get('/user/{id}', function (string $id) {
+        // ...
+      })->where('id', '[0-9]+');
+ 
+      Route::get('/user/{id}/{name}', function (string $id, string $name) {
+        // ...
+      })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
+
+    **With helpers**
+
+      Route::get('/user/{id}/{name}', function (string $id, string $name) {
+        // ...
+      })->whereNumber('id')->whereAlpha('name');
+ 
+      Route::get('/user/{name}', function (string $name) {
+        // ...
+      })->whereAlphaNumeric('name');
+ 
+      Route::get('/user/{id}', function (string $id) {
+        // ...
+      })->whereUuid('id');
+ 
+      Route::get('/user/{id}', function (string $id) {
+        //
+      })->whereUlid('id');
+ 
+      Route::get('/category/{category}', function (string $category) {
+        // ...
+      })->whereIn('category', ['movie', 'song', 'painting']);
+    
