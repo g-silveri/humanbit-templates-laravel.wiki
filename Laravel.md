@@ -36,25 +36,25 @@ To begin with, it can be useful to break down these directories following the MV
 When we talk about Model, the directories and files that main we will be dealing with are:
 * `.env` -> in order to make the connection to the database, whatever it is, you need to edit this file with the correct information:
 
-        DB_CONNECTION={mysql,sqlite,pgsql,sqlsrv}
-        DB_HOST={db_host}
-        DB_PORT={db_port}
-        DB_DATABASE={db_name}
-        DB_USERNAME={db_user}
-        DB_PASSWORD={db_user_password}
+      DB_CONNECTION={mysql,sqlite,pgsql,sqlsrv}
+      DB_HOST={db_host}
+      DB_PORT={db_port}
+      DB_DATABASE={db_name}
+      DB_USERNAME={db_user}
+      DB_PASSWORD={db_user_password}
 * `app/Models` -> where the data models we will have to work with are defined. To create a new model, the command is as follows:
 
-        php artisan make:model ModelName
+      php artisan make:model ModelName
 * `database/migrations` -> where the migrations are created, which are the files that contain the sets of operations to define the structure of the tables in the database. A kind of query chain to start organizing the database. A good practice for migration naming is as follows: `operation_model_table`. To create a new migration, the command is as follows:
 
-        php artisan make:migration operation_model_table
+      php artisan make:migration operation_model_table
 
 * `database/factories` -> here you can configure prototypes of your models, for example specifying random or fake values to start populating the database with dummy data. To create a new factory, the command is as follows:
 
-        php artisan make:factory FactoryName
+      php artisan make:factory FactoryName
 * `database/seeders` -> to perform the operation described above, laravel relies on seeders, so we can decide which factories to use and how much dummy data to include in the database. To create a new seeder, the command is as follows:
 
-        php artisan make:seeder SeederName
+      php artisan make:seeder SeederName
 Finally, to concretely initialize the database using migrations, and if defined, factories and seeders, the following command is used:
 
     php artisan migrate --seed
@@ -63,19 +63,49 @@ When we talk about View, the directories and files that main we will be dealing 
 * `resources/views` -> here you can create and organize all Views. The convention for view names is as follows: `viewname.blade.php`, and it is also possible to further subdivide this directory, through the creation of components and partials.
     * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. They can only access variables locally, so it is necessary to pass the data we want to manage to the component. Components can be created directly in the directory, or through the following command, which in addition will also create a file linked to the component inside app/View:
 
-            php artisan make:component ComponentName
-            php artisan make:component Directory/ComponentName
+          php artisan make:component ComponentName
+          php artisan make:component Directory/ComponentName
 
-       To use a component, the syntax is as follows:
+       Here are some examples, where you can see how to pass not only variables but also attributes such as type and class:
 
-            <x-componentName />
-            <x-directory.componentName />
-            <x-componentName :data1="$data1" :data2="$data2" /> or <x-componentName :$data1 :$data2 />
-            <x-componentName type="type" :$data1 :$data2 class="class1 class2"/>
-       in case we had passed one or more variables to the component, it will be possible to use them within the component by declaring them at the beginning of the file:
+          <x-componentName />
+          <x-directory.componentName />
+          <x-componentName :data1="$data1" :data2="$data2" /> or <x-componentName :$data1 :$data2 />
+          <x-componentName type="type" :$data1 :$data2 class="class1 class2"/>
+       In case we had passed one or more variables to the component, it will be possible to use them within the component by declaring them at the beginning of the file:
 
-            @props(["data1", "data2"])
+          @props(["data1", "data2"])
+        To use attributes:
+
+          <div {{ $attributes }}>
+            <!-- Component content -->
+          </div>
+        We can also merge the classes passed to the component, with those of the component itself, like this:
+
+          <div {{ $attributes->merge(["class" => "componentClass1 componentClass2"] }}>
+            <!-- Component content -->
+          </div>
      * `resources/partials` -> partials are useful for defining sections that need to be used often within different views, such as the navbar, the hero or the footer, for example. Partials share variables with relative views, thus globally. To use a partial, the syntax is as follows:
 
-             @include("partials.partialName")
-             @include("partials.directory.partialName")
+           @include("partials.partialName")
+           @include("partials.directory.partialName")
+* `routes/web.php` -> routes are created here, which capture requests made by the browser in case the url defined in the route matches the browser url. Routes accept the following http methods:
+    
+      Route::get($uri, $callback);
+      Route::post($uri, $callback);
+      Route::put($uri, $callback);
+      Route::patch($uri, $callback);
+      Route::delete($uri, $callback);
+      Route::options($uri, $callback);
+   You can also define a route that matches multiple methods:
+
+      Route::match(['get', 'post'], '/', function () {
+        // ...
+      });
+   In addition, it is possible to pick up the request by dependency injection, as follows:
+
+      use Illuminate\Http\Request;
+ 
+      Route::get('/users', function (Request $request) {
+        // ...
+      });
