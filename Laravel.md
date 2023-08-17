@@ -32,7 +32,7 @@ The first thing that jumps out at you when you start working with Laravel is the
 
 To begin with, it can be useful to break down these directories following the MVC (Model, View and Control) pattern.
 
-### Model
+### Models
 When we talk about Model, the directories and files that main we will be dealing with are:
 * `.env` -> in order to make the connection to the database, whatever it is, you need to edit this file with the correct information:
 
@@ -58,7 +58,7 @@ When we talk about Model, the directories and files that main we will be dealing
 Finally, to concretely initialize the database using migrations, and if defined, factories and seeders, the following command is used:
 
     php artisan migrate --seed
-### View
+### Views
 When we talk about View, the directories and files that main we will be dealing with are:
 * `resources/views` -> here you can create and organize all Views. The convention for view names is as follows: `viewname.blade.php`, and it is also possible to further subdivide this directory, through the creation of components and partials.
     * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. They can only access variables locally, so it is necessary to pass the data we want to manage to the component. Components can be created directly in the directory, or through the following command, which in addition will also create a file linked to the component inside app/View:
@@ -239,4 +239,44 @@ When we talk about View, the directories and files that main we will be dealing 
       Route::fallback(function () {
         // ...
       });
+### Controllers
+When we talk about Controllers, the directories and files that main we will be dealing with are:
+* `app/Http/Controllers` -> here we will have the list of all our controllers. A best practice, usually, is to sort the request from one or more routes to a controller, rather than handling all the operations directly in the routes. A controller is created in the following way:
     
+      php artisan make:controller NameController
+   A controller may contain one or more methods to handle each request. An example of a controller is as follows:
+
+      <?php
+ 
+        namespace App\Http\Controllers;
+ 
+        use App\Models\User;
+        use Illuminate\View\View;
+ 
+        class UserController extends Controller
+        {
+          /**
+            * Show the profile for a given user.
+          */
+          public function show(string $id): View
+          {
+            return view('user.profile', [
+              'user' => User::findOrFail($id)
+            ]);
+          }
+        }
+    With the following connected course:
+
+      use App\Http\Controllers\UserController;
+ 
+      Route::get('/user/{id}', [UserController::class, 'show']);
+    
+    When it comes to CRUD (create, read, update and delete) laravel defines the concept of a Resource Controller. Let's pretend we have to work with photos. It is created like this:
+
+      php artisan make:controller PhotoController --resource
+    This controller will automatically contain a method for each operation described above.
+    The connected route will be as follows:
+
+      use App\Http\Controllers\PhotoController;
+ 
+      Route::resource('photos', PhotoController::class);
