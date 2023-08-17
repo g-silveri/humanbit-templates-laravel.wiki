@@ -398,7 +398,7 @@ Here is a list of instructions available with blades:
       @production
         // Production specific content...
       @endproduction
-* Section directive -> you may determine if a template inheritance section has content using the `@hasSection` directive:
+* HasSection and SectionMissing directives -> you may determine if a template inheritance section has content using the `@hasSection` directive, and you may use the `sectionMissing` directive to determine if a section does not have content:
 
       @hasSection('navigation')
         <div class="pull-right">
@@ -407,6 +407,92 @@ Here is a list of instructions available with blades:
  
         <div class="clearfix"></div>
       @endif
+
+      @sectionMissing('navigation')
+        <div class="pull-right">
+          @include('default-navigation')
+        </div>
+      @endif
+* Switch statements -> switch statements can be constructed using the `@switch`, `@case`, `@break`, `@default` and `@endswitch` directives:
+
+      @switch($i)
+        @case(1)
+          First case...
+        @break
+ 
+        @case(2)
+          Second case...
+        @break
+ 
+        @default
+          Default case...
+      @endswitch
+* Loops -> in addition to conditional statements, Blade provides simple directives for working with PHP's loop structures. Again, each of these directives functions identically to their PHP counterparts:
+
+      @for ($i = 0; $i < 10; $i++)
+        The current value is {{ $i }}
+      @endfor
+ 
+      @foreach ($users as $user)
+        <p>This is user {{ $user->id }}</p>
+      @endforeach
+ 
+      @forelse ($users as $user)
+        <li>{{ $user->name }}</li>
+      @empty
+        <p>No users</p>
+      @endforelse
+ 
+      @while (true)
+        <p>I'm looping forever.</p>
+      @endwhile
+   When using loops you may also skip the current iteration or end the loop using the `@continue` and `@break` directives:
+     
+      @foreach ($users as $user)
+        @if ($user->type == 1)
+          @continue
+        @endif
+ 
+        <li>{{ $user->name }}</li>
+ 
+        @if ($user->number == 5)
+          @break
+        @endif
+      @endforeach
+   You may also include the continuation or break condition within the directive declaration:
+
+      @foreach ($users as $user)
+        @continue($user->type == 1)
+ 
+        <li>{{ $user->name }}</li>
+ 
+        @break($user->number == 5)
+      @endforeach
+   While iterating through a foreach loop, a `$loop` variable will be available inside of your loop. This variable provides access to some useful bits of information such as the current loop index and whether this is the first or last iteration through the loop:
+
+      @foreach ($users as $user)
+        @if ($loop->first)
+          This is the first iteration.
+        @endif
+ 
+        @if ($loop->last)
+          This is the last iteration.
+        @endif
+ 
+        <p>This is user {{ $user->id }}</p>
+       @endforeach
+   If you are in a nested loop, you may access the parent loop's `$loop` variable via the `parent` property:
+
+       @foreach ($users as $user)
+         @foreach ($user->posts as $post)
+           @if ($loop->parent->first)
+            This is the first iteration of the parent loop.
+           @endif
+         @endforeach
+       @endforeach
+   The `$loop` variable also contains a variety of other useful properties:
+    * $loop->index = the index of the current loop iteration (starts at 0).
+    * $loop->iteration = the current loop iteration (starts at 1).
 
 ## Blade Layouts
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
