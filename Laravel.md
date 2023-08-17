@@ -41,11 +41,11 @@ Here is a list of instructions available with blades:
 * Rendering JSON -> sometimes you may pass an array to your view with the intention of rendering it as JSON in order to initialize a JavaScript variable. For example:
       
       <script>
-        var app = <?php echo json_encode($array); ?>;  //without Js::from method directive
+        var app = <?php echo json_encode($array); ?>;  //without Illuminate\Support\Js::from method directive
       </script>
 
       <script>
-        var app = {{ Illuminate\Support\Js::from($array) }};  //with Js::from method directive. Tt will ensure that the resulting JSON is properly escaped
+        var app = {{ Illuminate\Support\Js::from($array) }};  //with Illuminate\Support\Js::from method directive. Tt will ensure that the resulting JSON is properly escaped
       </script>
 
       <script>
