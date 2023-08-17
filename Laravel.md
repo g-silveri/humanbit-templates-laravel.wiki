@@ -541,7 +541,7 @@ Here is a list of instructions available with blades:
   * `@disabled` directive may be used to indicate if a given element should be **disabled**.
   * `@readonly` directive may be used to indicate if a given element should be **readonly**.
   * `@required` directive may be used to indicate if a given element should be **required**.
-* Once directive -> the @once directive allows you to define a portion of the template that will only be evaluated once per rendering cycle:
+* Once directive -> the `@once` directive allows you to define a portion of the template that will only be evaluated once per rendering cycle:
       
        @once
          @push('scripts')
@@ -550,7 +550,41 @@ Here is a list of instructions available with blades:
           </script>
          @endpush
        @endonce
+* Forms -> anytime you define an HTML form in your application, you should include a hidden CSRF token field in the form so that the CSRF protection middleware can validate the request:
 
+       <form method="POST" action="/profile">
+         @csrf
+ 
+         ...
+       </form>
+  Since HTML forms can't make `PUT`, `PATCH`, or `DELETE `requests, you will need to add a hidden _method field to spoof these HTTP verbs. The `@method` Blade directive can create this field for you:
+       
+       <form action="/foo/bar" method="POST">
+         @method('PUT')
+ 
+         ...
+       </form>
+  The `@error` directive may be used to quickly check if validation error messages exist for a given attribute. Within an `@error` directive, you may echo the `$message` variable to display the error message:
+     
+       <!-- /resources/views/post/create.blade.php -->
+ 
+       <label for="title">Post Title</label>
+ 
+       <input id="title" type="text" class="@error('title') is-invalid @else is-valid @enderror">
+ 
+       @error('title')
+         <div class="alert alert-danger">{{ $message }}</div>
+       @enderror
+* Push and PushIf directives -> blade allows you to push to named stacks which can be rendered somewhere else in another view or layout. This can be particularly useful for specifying any JavaScript libraries required by your child views:
+ 
+       @push('scripts')
+         <script src="/example.js"></script>
+       @endpush
+  If you would like to `@push` content if a given boolean expression evaluates to true, you may use the @pushIf directive:
+
+       @pushIf($shouldPush, 'scripts')
+         <script src="/example.js"></script>
+       @endPushIf
 ## Blade Layouts
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
 
