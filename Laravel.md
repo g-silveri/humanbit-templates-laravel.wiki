@@ -75,16 +75,46 @@ When we talk about Views, the directories and files that main we will be dealing
        In case we had passed one or more variables to the component, it will be possible to use them within the component by declaring them at the beginning of the file:
 
           @props(["data1", "data2"])
-        To use attributes:
+       To use attributes:
 
           <div {{ $attributes }}>
             <!-- Component content -->
           </div>
-        We can also merge the classes passed to the component, with those of the component itself, like this:
+       We can also merge the classes passed to the component, with those of the component itself, like this:
 
           <div {{ $attributes->merge(["class" => "componentClass1 componentClass2"] }}>
             <!-- Component content -->
           </div>
+       You will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable:
+
+          <!-- /resources/views/components/alert.blade.php -->
+ 
+          <div class="alert alert-danger">
+            {{ $slot }}
+          </div>
+       We may pass content to the slot by injecting content into the component:
+
+          <x-alert>
+            <strong>Whoops!</strong> Something went wrong!
+          </x-alert>
+       Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
+
+          <!-- /resources/views/components/alert.blade.php -->
+
+          <span class="alert-title">{{ $title }}</span>
+ 
+          <div class="alert alert-danger">
+            {{ $slot }}
+          </div>
+        You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
+
+          <x-alert>
+            <x-slot:title>
+              Server Error
+            </x-slot>
+ 
+            <strong>Whoops!</strong> Something went wrong!
+          </x-alert>
      * `resources/partials` -> partials are useful for defining sections that need to be used often within different views, such as the navbar, the hero or the footer, for example. Partials share variables with relative views, thus globally. To use a partial, the syntax is as follows:
 
            @include("partials.partialName")
@@ -378,45 +408,16 @@ Here is a list of instructions available with blades:
         <div class="clearfix"></div>
       @endif
 
-## Blade Layout
+## Blade Layouts
 Most web applications maintain the same general layout across various pages. Two distinctions can be made with Blade: **Component Layouts** and **Template Inheritance Layouts**.
 
-### Blade Component Layouts
+### Component Layouts
 
-Before discussing Blade Component Layouts in detail, it is good to spend a few minutes on the `slot` directive.
+Before discussing Component Layouts in detail, it is good to spend a few minutes on the `slot` directive.
 
-You will often need to pass additional content to your component via "slots". Component slots are rendered by echoing the `$slot` variable:
 
-    <!-- /resources/views/components/alert.blade.php -->
- 
-    <div class="alert alert-danger">
-      {{ $slot }}
-    </div>
-We may pass content to the slot by injecting content into the component:
 
-    <x-alert>
-      <strong>Whoops!</strong> Something went wrong!
-    </x-alert>
-Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
-
-    <!-- /resources/views/components/alert.blade.php -->
-
-    <span class="alert-title">{{ $title }}</span>
- 
-    <div class="alert alert-danger">
-      {{ $slot }}
-    </div>
-You may define the content of the named slot using the `x-slot` tag. Any content not within an explicit `x-slot` tag will be passed to the component in the `$slot` variable:
-
-    <x-alert>
-      <x-slot:title>
-        Server Error
-      </x-slot>
- 
-      <strong>Whoops!</strong> Something went wrong!
-    </x-alert>
-
-Now that we've talked about the slots, let's look in detail at the component layouts. It's convenient to define a layout as a single **Blade component** and then use it throughout our application. 
+Now that we've talked about the slots, let's look in detail at Component Layouts. It's convenient to define a layout as a single Blade component and then use it throughout our application. 
 
     <!-- resources/views/components/layout.blade.php -->
  
@@ -440,27 +441,42 @@ Once the layout component has been defined, we may create a Blade view that util
       @endforeach
     </x-layout>
 
-* Section, Yield, Extend, Parent and Show directives -> :
-   
-      <!-- resources/views/layouts/app.blade.php -->
- 
-      <html>
-        <head>
-          <title>App Name - @yield('title')</title>
-        </head>
-        <body>
-          @section('sidebar')
-            This is the master sidebar.
-          @show
- 
-          <div class="container">
-            @yield('content')
-          </div>
-        </body>
-      </html>
-   The `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section. The `@endsection` directive will only define a section while `@show` **will define and immediately yield** the section.
+Remember, content that is injected into a component will be supplied to the default `$slot` variable within our layout component. As you may have noticed, our layout also respects a `$title` slot if one is provided; otherwise, a default title is shown. We may inject a custom title from our task list view using the standard slot syntax:
 
-   When defining a child view, use the `@extends` Blade directive to specify which layout the child view should "inherit". Views which extend a Blade layout may inject content into the layout's sections using `@section` directives. Remember, as seen in the example above, the contents of these sections will be displayed in the layout using `@yield`:
+    <!-- resources/views/tasks.blade.php -->
+ 
+    <x-layout>
+      <x-slot:title>
+        Custom Title
+      </x-slot>
+ 
+      @foreach ($tasks as $task)
+        {{ $task }}
+      @endforeach
+    </x-layout>
+
+### Template Inheritance Layouts
+Layouts may also be created via "**Template Inheritance**". This was the primary way of building applications prior to the introduction of components. To get started, let's take a look at a simple example:
+
+    <!-- resources/views/layouts/app.blade.php -->
+ 
+    <html>
+      <head>
+        <title>App Name - @yield('title')</title>
+      </head>
+      <body>
+        @section('sidebar')
+          This is the master sidebar.
+        @show
+ 
+        <div class="container">
+          @yield('content')
+        </div>
+      </body>
+    </html>
+Unlike Component Layouts, as you can see, this file contains typical HTML mark-up. The `@section` directive, as the name implies, defines a section of content, while the `@yield` directive is used to display the contents of a given section. The `@endsection` directive will only define a section while `@show` **will define and immediately yield** the section.
+
+When defining a child view, use the `@extends` Blade directive to specify which layout the child view should "inherit". Views which extend a Blade layout may inject content into the layout's sections using `@section` directives. Remember, as seen in the example above, the contents of these sections will be displayed in the layout using `@yield`:
 
       @extends('layouts.app')
  
@@ -476,5 +492,3 @@ Once the layout component has been defined, we may create a Blade view that util
         <p>This is my body content.</p>
       @endsection
    In this example, the sidebar section is utilizing the `@parent` directive to append (rather than overwriting) content to the layout's sidebar. The `@parent` directive will be replaced by the content of the layout when the view is rendered.
-
-### Balde Template Inheritance Layout
