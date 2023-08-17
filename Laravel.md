@@ -3,7 +3,7 @@
 ### Disclaimer
 This documentation is intended to make the first steps in laravel simple, so that you can get right into practice.
 
-It is not intended to replace the official [documentation](https://laravel.com/docs/10.x), a tool that remains essential for learning and studying this technology thoroughly.
+_**It is not intended to replace the official [documentation](https://laravel.com/docs/10.x)**_, a tool that remains essential for learning and studying this technology thoroughly.
 
 
 ## Installation
@@ -30,10 +30,10 @@ you can also specify the host and port directly, like this:
 
 The first thing that jumps out at you when you start working with Laravel is the directory structure of your project, which can be quite overwhelming.
 
-To begin with, it can be useful to break down these directories following the MVC (Model, View and Control) pattern.
+To begin with, it can be useful to break down these directories following the **MVC** (_Model, View and Control_) pattern.
 
 ### Models
-When we talk about Model, the directories and files that main we will be dealing with are:
+When we talk about Models, the directories and files that main we will be dealing with are:
 * `.env` -> in order to make the connection to the database, whatever it is, you need to edit this file with the correct information:
 
       DB_CONNECTION={mysql,sqlite,pgsql,sqlsrv}
@@ -59,7 +59,7 @@ Finally, to concretely initialize the database using migrations, and if defined,
 
     php artisan migrate --seed
 ### Views
-When we talk about View, the directories and files that main we will be dealing with are:
+When we talk about Views, the directories and files that main we will be dealing with are:
 * `resources/views` -> here you can create and organize all Views. The convention for view names is as follows: `viewname.blade.php`, and it is also possible to further subdivide this directory, through the creation of components and partials.
     * `resources/components` -> components are useful for creating reusable modules, beyond the project, because you can assign data to each component to work with. They can only access variables locally, so it is necessary to pass the data we want to manage to the component. Components can be created directly in the directory, or through the following command, which in addition will also create a file linked to the component inside app/View:
 
