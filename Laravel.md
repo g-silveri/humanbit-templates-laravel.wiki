@@ -224,7 +224,7 @@ When we talk about View, the directories and files that main we will be dealing 
 
       Route::prefix('admin')->group(function () {
         Route::get('/users', function () {
-          // Matches The "/admin/users" URL
+          // Matches the "/admin/users" URL
         });
       });
     
