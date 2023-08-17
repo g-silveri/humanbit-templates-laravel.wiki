@@ -134,7 +134,7 @@ When we talk about View, the directories and files that main we will be dealing 
 
     In addition, patterns can be created to condition the parameters:
 
-     **Without helpers**
+     **without helpers**
 
       Route::get('/user/{name}', function (string $name) {
         // ...
@@ -148,7 +148,7 @@ When we talk about View, the directories and files that main we will be dealing 
         // ...
       })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 
-    **With helpers**
+    **with helpers**
 
       Route::get('/user/{id}/{name}', function (string $id, string $name) {
         // ...
@@ -169,4 +169,55 @@ When we talk about View, the directories and files that main we will be dealing 
       Route::get('/category/{category}', function (string $category) {
         // ...
       })->whereIn('category', ['movie', 'song', 'painting']);
+    Names can be assigned to routes, so that redirects can be made directly using the name defined for the route, as follows:
+
+      Route::get('/user/profile', function () {
+        // ...
+      })->name('profile');
+
+      // Generating URLs...
+      $url = route('profile');
+ 
+      // Generating Redirects...
+      return redirect()->route('profile');
+ 
+      return to_route('profile');
+
+      ---------------------------
+
+      Route::get('/user/{id}/profile', function (string $id) {
+        // ...
+      })->name('profile');
+
+      $url = route('profile', ['id' => 1]);
+    You can also group routes, allowing you to share attributes among routes in the same group, such as middleware, without then needing to define them in each individual route:
+ 
+      Route::middleware(['first', 'second'])->group(function () {
+        Route::get('/', function () {
+          // Uses first & second middleware...
+        });
+ 
+        Route::get('/user/profile', function () {
+          // Uses first & second middleware...
+        });
+      });
+    As well as it is possible to group routes that need to sort requests to the same controller:
+
+      use App\Http\Controllers\OrderController;
+ 
+      Route::controller(OrderController::class)->group(function () {
+        Route::get('/orders/{id}', 'show');
+        Route::post('/orders', 'store');
+      });
+    Finally creating, for example, groups like this one, where we have a single controller to manage three routes, using the same "auth" middleware, which allows operations only to authenticated users:
+
+      use App\Http\Controllers\OrderController;
+
+      Route::controller(OrderController::class)->group(function () {
+        Route::middleware("auth")->group(function () {
+          Route::post('/orders/new', "store");
+          Route::put('/orders/update/{id}', "update");
+          Route::delete('/orders/delete/{id}', "destroy");
+        });
+      });
     
