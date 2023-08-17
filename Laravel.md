@@ -396,6 +396,8 @@ We may pass content to the slot by injecting content into the component:
     </x-alert>
 Sometimes a component may need to render multiple different slots in different locations within the component. Let's modify our alert component to allow for the injection of a "title" slot:
 
+    <!-- /resources/views/components/alert.blade.php -->
+
     <span class="alert-title">{{ $title }}</span>
  
     <div class="alert alert-danger">
