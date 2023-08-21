@@ -664,3 +664,31 @@ When defining a child view, use the `@extends` Blade directive to specify which 
         <p>This is my body content.</p>
       @endsection
    In this example, the sidebar section is utilizing the `@parent` directive to append (rather than overwriting) content to the layout's sidebar. The `@parent` directive will be replaced by the content of the layout when the view is rendered.
+## Localization
+Laravel's localization features provide a convenient way to retrieve strings in various languages, allowing you to easily support multiple languages within your application.
+
+Laravel provides two ways to manage translation strings:
+* PHP files in subdirectories for each language within the lang directory
+* JSON files for each language that are placed within the lang directory
+
+By default, the Laravel application skeleton does not include the lang directory. If you would like to customize Laravel's language files or create your own, you should scaffold the lang directory via the `lang:publish` Artisan command:
+
+    php artisan lang:publish
+The default language for your application is stored in the config/app.php configuration file's locale configuration option. You are free to modify this value to suit the needs of your application.
+
+You may modify the default language for a single HTTP request at runtime using the setLocale method provided by the `App` facade:
+
+    use Illuminate\Support\Facades\App;
+ 
+    Route::get('/greeting/{locale}', function (string $locale) {
+      if (! in_array($locale, ['en', 'es', 'fr'])) {
+        abort(400);
+      }
+ 
+      App::setLocale($locale);
+ 
+      // ...
+    });
+You may use the `{{ }}` echo syntax to display the translation string:
+
+    {{ __('messages.welcome') }}
