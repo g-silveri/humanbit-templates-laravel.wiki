@@ -674,7 +674,7 @@ Laravel provides two ways to manage translation strings:
 By default, the Laravel application skeleton does not include the lang directory. If you would like to customize Laravel's language files or create your own, you should scaffold the lang directory via the `lang:publish` Artisan command:
 
     php artisan lang:publish
-The default language for your application is stored in the config/app.php configuration file's locale configuration option. You are free to modify this value to suit the needs of your application.
+The default language for your application is stored in the `config/app.php` configuration file's locale configuration option. You are free to modify this value to suit the needs of your application.
 
 You may modify the default language for a single HTTP request at runtime using the setLocale method provided by the `App` facade:
 
