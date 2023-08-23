@@ -5,6 +5,7 @@ This documentation is intended to make the first steps in laravel simple, so tha
 
 _**It is not intended to replace the official [documentation](https://laravel.com/docs/10.x)**_, a tool that remains essential for learning and studying this technology thoroughly.
 
+Along with the official documentation, [here](https://laravel.com/api/10.x/index.html) is the list of laravel APIs.
 
 ## Installation
 ### Requirements
